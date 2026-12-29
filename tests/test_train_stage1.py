@@ -89,6 +89,26 @@ class DemoDatasetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "session_id is required"):
                 DemoDataset(directory)
 
+    def test_accepts_videocua_metadata_fields(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            row = self.row(0)
+            row.update(
+                {
+                    "source": "VideoCUA",
+                    "app": "Conky",
+                    "task_id": 42,
+                    "timestamp": 5.748,
+                }
+            )
+            dataset = self.create_dataset(directory, [row])
+
+            self.assertEqual(len(dataset), 1)
+            self.assertEqual(dataset.rows[0]["source"], "VideoCUA")
+            self.assertEqual(dataset.rows[0]["app"], "Conky")
+            self.assertEqual(dataset.rows[0]["task_id"], 42)
+            self.assertEqual(dataset.rows[0]["timestamp"], 5.748)
+
 
 if __name__ == "__main__":
     unittest.main()

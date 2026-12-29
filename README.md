@@ -52,3 +52,21 @@ manifest-first and excludes default licenses that prohibit noncommercial use
 or derivatives.
 
 Run the local tests with `python -m unittest discover -s tests -v`.
+
+## VideoCUA import
+
+Install the optional video and Hugging Face dependencies, then import selected
+application archives:
+
+```powershell
+python -m pip install -e ".[video]"
+python -m sensory_agent.videocua --apps 7-Zip draw.io --output data/videocua --max-tasks 50
+python -m sensory_agent.train_stage1 --data data/videocua --epochs 10
+```
+
+VideoCUA is the [ServiceNow VideoCUA dataset](https://huggingface.co/datasets/ServiceNow/VideoCUA)
+and is released under the MIT license. The importer treats action timestamps as
+seconds; a sample click at 5.748 seconds falls within its 18.7667-second
+metadata duration (30 fps). It validates video duration against metadata and
+skips clicks outside the video. Downloaded archives, extracted tasks, frames,
+and manifests are kept under the ignored `data/` directory.

@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 training = ["torch>=2.6"]
+video = ["av>=14", "huggingface_hub>=0.27"]
 
 [project.scripts]
 sensory-recorder = "sensory_agent.recorder:main"
