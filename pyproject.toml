@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sensory-laptop-mind"
+version = "0.1.0"
+description = "Safety-gated staged desktop agent experiments"
+requires-python = ">=3.12"
+dependencies = [
+  "Pillow>=11",
+  "mss>=10",
+  "pynput>=1.7",
+  "PyAutoGUI>=0.9",
+  "numpy>=2",
+]
+
+[project.optional-dependencies]
+training = ["torch>=2.6"]
+
+[project.scripts]
+sensory-recorder = "sensory_agent.recorder:main"
+sensory-arm = "sensory_agent.safety:main"
+commons-corpus = "sensory_agent.corpus:main"
+sensory-train-stage1 = "sensory_agent.train_stage1:main"
+
+[tool.setuptools.packages.find]
+include = ["sensory_agent*"]
